@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/kitta81/dice-roller/compare/dice-roller-v0.3.0...dice-roller-v0.4.0) (2026-12-28)
+
+
+### 新機能
+
+* 履歴の最大合計を表示する ([#14](https://github.com/kitta81/dice-roller/issues/14)) ([ca53384](https://github.com/kitta81/dice-roller/commit/ca53384f6d9fa46abd83ce9be35def76d8aa456b))
+* 履歴の最小合計を表示する ([#17](https://github.com/kitta81/dice-roller/issues/17)) ([cda5759](https://github.com/kitta81/dice-roller/commit/cda5759eeccb859a983bf2c2986fc64e7c56ca99))
+
 ## [0.3.0](https://github.com/kitta81/dice-roller/compare/dice-roller-v0.2.0...dice-roller-v0.3.0) (2026-12-28)
 
 
