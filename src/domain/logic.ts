@@ -99,6 +99,12 @@ export function historyMaxTotal(history: RollResult[]): number | null {
   return Math.max(...history.map((entry) => entry.total));
 }
 
+/** 履歴の合計の最小。履歴が空なら null。 */
+export function historyMinTotal(history: RollResult[]): number | null {
+  if (history.length === 0) return null;
+  return Math.min(...history.map((entry) => entry.total));
+}
+
 /** ぞろ目（2個以上で全ての出目が同じ）かどうか。1個以下はぞろ目として扱わない。 */
 export function isAllSame(rolls: number[]): boolean {
   return rolls.length >= 2 && rolls.every((roll) => roll === rolls[0]);
