@@ -13,6 +13,7 @@ import {
   parseFaces,
   rollDice,
   summarize,
+  type RollResult,
 } from './logic';
 
 describe('parseCount', () => {
@@ -158,9 +159,10 @@ describe('formatHistoryCsv', () => {
 
 describe('historyMaxTotal', () => {
   it('履歴の合計の最大を返す', () => {
-    const history = [summarize(2, 6, [6, 6]), summarize(2, 6, [1, 1])].filter(
-      (entry) => entry !== null,
-    );
+    const history: RollResult[] = [
+      { count: 2, faces: 6, rolls: [6, 6], total: 12, average: 6, max: 6, min: 6 },
+      { count: 2, faces: 6, rolls: [1, 1], total: 2, average: 1, max: 1, min: 1 },
+    ];
     expect(historyMaxTotal(history)).toBe(12);
   });
   it('履歴が空なら null', () => {
