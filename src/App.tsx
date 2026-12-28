@@ -14,6 +14,7 @@ import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
 import {
   formatAverage,
+  formatHistoryCsv,
   formatHistoryEntry,
   formatNotation,
   formatRolls,
@@ -32,6 +33,26 @@ export default function App() {
   const [result, setResult] = useState<RollResult | null>(null);
   const [history, setHistory] = useState<RollResult[]>([]);
   const historyAverage = historyTotalAverage(history);
+  const [historyCopyState, setHistoryCopyState] = useState<'idle' | 'done' | 'failed'>('idle');
+  const [prevHistoryCsv, setPrevHistoryCsv] = useState(() => formatHistoryCsv(history));
+  const historyCsv = formatHistoryCsv(history);
+  if (historyCsv !== prevHistoryCsv) {
+    setPrevHistoryCsv(historyCsv);
+    setHistoryCopyState('idle');
+  }
+
+  async function copyHistoryCsv() {
+    if (!navigator.clipboard) {
+      setHistoryCopyState('failed');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(historyCsv);
+      setHistoryCopyState('done');
+    } catch {
+      setHistoryCopyState('failed');
+    }
+  }
 
   useEffect(() => {
     saveSettings(settings);
@@ -144,14 +165,28 @@ export default function App() {
                 <Title order={2} size="h4">
                   履歴（直近{HISTORY_LIMIT}回）
                 </Title>
-                <Button
-                  variant="default"
-                  size="sm"
-                  disabled={history.length === 0}
-                  onClick={() => setHistory([])}
-                >
-                  履歴を消す
-                </Button>
+                <Group gap="xs">
+                  <Button
+                    variant="default"
+                    size="sm"
+                    disabled={history.length === 0}
+                    onClick={() => void copyHistoryCsv()}
+                  >
+                    {historyCopyState === 'done'
+                      ? 'コピーしました'
+                      : historyCopyState === 'failed'
+                        ? 'コピーできませんでした'
+                        : '履歴をCSVコピー'}
+                  </Button>
+                  <Button
+                    variant="default"
+                    size="sm"
+                    disabled={history.length === 0}
+                    onClick={() => setHistory([])}
+                  >
+                    履歴を消す
+                  </Button>
+                </Group>
               </Group>
               {historyAverage !== null && (
                 <Text size="sm">履歴の合計の平均: {formatAverage(historyAverage)}</Text>

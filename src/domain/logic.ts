@@ -97,3 +97,15 @@ export function historyTotalAverage(history: RollResult[]): number | null {
 export function isAllSame(rolls: number[]): boolean {
   return rolls.length >= 2 && rolls.every((roll) => roll === rolls[0]);
 }
+
+/**
+ * 履歴をCSV（ヘッダー＋1件1行、渡された順）に整形する。
+ * 出目はカンマを含むため引用符で囲む。他の列は数値と表記のみで引用符・改行を含まない。
+ */
+export function formatHistoryCsv(history: RollResult[]): string {
+  const rows = history.map(
+    (entry) =>
+      `${formatNotation(entry)},"${formatRolls(entry.rolls)}",${entry.total},${formatAverage(entry.average)},${entry.max},${entry.min}`,
+  );
+  return ['表記,出目,合計,平均,最大,最小', ...rows].join('\n');
+}
