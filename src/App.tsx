@@ -18,6 +18,7 @@ import {
   formatNotation,
   formatRolls,
   historyTotalAverage,
+  isAllSame,
   rollDice,
   type RollResult,
 } from './domain/logic';
@@ -124,6 +125,11 @@ export default function App() {
                   },
                 ]}
               />
+              {result && isAllSame(result.rolls) && (
+                <Text fw={700} aria-live="polite">
+                  ぞろ目です！
+                </Text>
+              )}
               {!result && (
                 <Text c="dimmed" size="sm">
                   まだ振っていません。「サイコロを振る」を押してください。

@@ -92,3 +92,8 @@ export function historyTotalAverage(history: RollResult[]): number | null {
   if (history.length === 0) return null;
   return history.reduce((sum, entry) => sum + entry.total, 0) / history.length;
 }
+
+/** ぞろ目（2個以上で全ての出目が同じ）かどうか。1個以下はぞろ目として扱わない。 */
+export function isAllSame(rolls: number[]): boolean {
+  return rolls.length >= 2 && rolls.every((roll) => roll === rolls[0]);
+}
