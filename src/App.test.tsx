@@ -20,6 +20,7 @@ describe('App', () => {
     expect(screen.getByLabelText('面数')).toHaveValue('6');
     expect(screen.getByText(/まだ振っていません/)).toBeInTheDocument();
     expect(screen.getByText('履歴はまだありません。')).toBeInTheDocument();
+    expect(screen.queryByText(/履歴の合計の平均/)).not.toBeInTheDocument();
   });
 
   it('保存済みの設定を復元する', () => {
@@ -48,6 +49,16 @@ describe('App', () => {
     expect(
       within(screen.getByLabelText('履歴一覧')).getByText('2d6: 1, 6（合計 7）'),
     ).toBeInTheDocument();
+  });
+
+  it('履歴の合計の平均を表示する', async () => {
+    const user = userEvent.setup();
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0);
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
+    random.mockReturnValue(0.999);
+    await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
+    expect(screen.getByText('履歴の合計の平均: 7.0')).toBeInTheDocument();
   });
 
   it('個数と面数を変えると保存され、その設定で振れる', async () => {

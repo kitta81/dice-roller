@@ -5,6 +5,7 @@ import {
   formatNotation,
   formatResultText,
   formatRolls,
+  historyTotalAverage,
   parseCount,
   parseFaces,
   rollDice,
@@ -108,5 +109,17 @@ describe('整形', () => {
       ]),
     ).toBe('出目: 3, 5\n合計: 8');
     expect(formatResultText([])).toBe('');
+  });
+});
+
+describe('historyTotalAverage', () => {
+  it('履歴の合計の平均を返す', () => {
+    const history = [summarize(2, 6, [6, 6]), summarize(2, 6, [1, 1])].filter(
+      (entry) => entry !== null,
+    );
+    expect(historyTotalAverage(history)).toBe(7);
+  });
+  it('履歴が空なら null', () => {
+    expect(historyTotalAverage([])).toBeNull();
   });
 });
