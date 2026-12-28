@@ -17,6 +17,7 @@ import {
   formatHistoryEntry,
   formatNotation,
   formatRolls,
+  historyTotalAverage,
   rollDice,
   type RollResult,
 } from './domain/logic';
@@ -29,6 +30,7 @@ export default function App() {
   const [settings, setSettings] = useState<DiceSettings>(() => loadSettings());
   const [result, setResult] = useState<RollResult | null>(null);
   const [history, setHistory] = useState<RollResult[]>([]);
+  const historyAverage = historyTotalAverage(history);
 
   useEffect(() => {
     saveSettings(settings);
@@ -145,6 +147,9 @@ export default function App() {
                   履歴を消す
                 </Button>
               </Group>
+              {historyAverage !== null && (
+                <Text size="sm">履歴の合計の平均: {formatAverage(historyAverage)}</Text>
+              )}
               {history.length === 0 ? (
                 <Text c="dimmed" size="sm">
                   履歴はまだありません。

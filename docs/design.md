@@ -13,7 +13,7 @@
 
 - `src/main.tsx` / `src/App.tsx`: エントリポイントと画面全体（設定・直近の結果・履歴の状態を持つ）
 - `src/domain/types.ts`: 型定義（設定 `DiceSettings`、面数の選択肢、個数上限、初期値）
-- `src/domain/logic.ts`: 純粋関数（設定解析 `parseCount` / `parseFaces`、出目生成 `rollDice`、集計 `summarize`、表示整形、コピー用テキスト整形 `formatResultText`）。乱数源は引数で受け取り、テストでは決定的な値を渡す
+- `src/domain/logic.ts`: 純粋関数（設定解析 `parseCount` / `parseFaces`、出目生成 `rollDice`、集計 `summarize`、表示整形、コピー用テキスト整形 `formatResultText`、履歴の合計の平均 `historyTotalAverage`）。乱数源は引数で受け取り、テストでは決定的な値を渡す
 - `src/domain/storage.ts`: localStorage への設定の保存・読み込み
 - `src/components/ResultCard.tsx`: 結果の表示部品（ラベルと値の行。`copyable` のとき全行コピーボタン付き）
 - テストは対象モジュールの隣に同居させる

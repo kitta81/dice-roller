@@ -86,3 +86,9 @@ export function formatHistoryEntry(result: RollResult): string {
 export function formatResultText(rows: { label: string; value: string }[]): string {
   return rows.map((row) => `${row.label}: ${row.value}`).join('\n');
 }
+
+/** 履歴の合計の平均。履歴が空なら null。 */
+export function historyTotalAverage(history: RollResult[]): number | null {
+  if (history.length === 0) return null;
+  return history.reduce((sum, entry) => sum + entry.total, 0) / history.length;
+}
