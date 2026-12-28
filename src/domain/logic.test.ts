@@ -6,6 +6,7 @@ import {
   formatNotation,
   formatResultText,
   formatRolls,
+  historyMaxTotal,
   historyTotalAverage,
   isAllSame,
   parseCount,
@@ -152,5 +153,17 @@ describe('formatHistoryCsv', () => {
   });
   it('履歴が空ならヘッダーのみ', () => {
     expect(formatHistoryCsv([])).toBe('表記,出目,合計,平均,最大,最小');
+  });
+});
+
+describe('historyMaxTotal', () => {
+  it('履歴の合計の最大を返す', () => {
+    const history = [summarize(2, 6, [6, 6]), summarize(2, 6, [1, 1])].filter(
+      (entry) => entry !== null,
+    );
+    expect(historyMaxTotal(history)).toBe(12);
+  });
+  it('履歴が空なら null', () => {
+    expect(historyMaxTotal([])).toBeNull();
   });
 });
