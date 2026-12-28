@@ -7,6 +7,7 @@ import {
   formatResultText,
   formatRolls,
   historyMaxTotal,
+  historyMinTotal,
   historyTotalAverage,
   isAllSame,
   parseCount,
@@ -167,5 +168,18 @@ describe('historyMaxTotal', () => {
   });
   it('履歴が空なら null', () => {
     expect(historyMaxTotal([])).toBeNull();
+  });
+});
+
+describe('historyMinTotal', () => {
+  it('履歴の合計の最小を返す', () => {
+    const history: RollResult[] = [
+      { count: 2, faces: 6, rolls: [6, 6], total: 12, average: 6, max: 6, min: 6 },
+      { count: 2, faces: 6, rolls: [1, 1], total: 2, average: 1, max: 1, min: 1 },
+    ];
+    expect(historyMinTotal(history)).toBe(2);
+  });
+  it('履歴が空なら null', () => {
+    expect(historyMinTotal([])).toBeNull();
   });
 });
