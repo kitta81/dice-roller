@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   formatAverage,
+  formatHistoryCsv,
   formatHistoryEntry,
   formatNotation,
   formatResultText,
@@ -137,5 +138,19 @@ describe('isAllSame', () => {
   it('1個以下では false（ぞろ目として扱わない）', () => {
     expect(isAllSame([6])).toBe(false);
     expect(isAllSame([])).toBe(false);
+  });
+});
+
+describe('formatHistoryCsv', () => {
+  it('ヘッダーと履歴行をCSVにする（出目は引用符で囲む）', () => {
+    const history = [summarize(2, 6, [6, 6]), summarize(2, 6, [1, 6])].filter(
+      (entry) => entry !== null,
+    );
+    expect(formatHistoryCsv(history)).toBe(
+      '表記,出目,合計,平均,最大,最小\n2d6,"6, 6",12,6.0,6,6\n2d6,"1, 6",7,3.5,6,1',
+    );
+  });
+  it('履歴が空ならヘッダーのみ', () => {
+    expect(formatHistoryCsv([])).toBe('表記,出目,合計,平均,最大,最小');
   });
 });

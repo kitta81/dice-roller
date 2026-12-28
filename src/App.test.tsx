@@ -84,6 +84,42 @@ describe('App', () => {
     expect(screen.queryByText('ぞろ目です！')).not.toBeInTheDocument();
   });
 
+  it('履歴をCSVでコピーできる', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(Math, 'random').mockReturnValue(0.999);
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { ...globalThis.navigator, clipboard: { writeText } });
+    render(<App />);
+    expect(screen.getByRole('button', { name: '履歴をCSVコピー' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
+    await user.click(screen.getByRole('button', { name: '履歴をCSVコピー' }));
+    expect(writeText).toHaveBeenCalledWith(
+      '表記,出目,合計,平均,最大,最小\n2d6,"6, 6",12,6.0,6,6',
+    );
+    expect(await screen.findByText('コピーしました')).toBeInTheDocument();
+  });
+
+  it('履歴CSVコピーが失敗した場合は失敗表示になる', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const writeText = vi.fn().mockRejectedValue(new Error('denied'));
+    vi.stubGlobal('navigator', { ...globalThis.navigator, clipboard: { writeText } });
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
+    await user.click(screen.getByRole('button', { name: '履歴をCSVコピー' }));
+    expect(await screen.findByText('コピーできませんでした')).toBeInTheDocument();
+  });
+
+  it('クリップボードが使えない場合は履歴CSVコピーも失敗表示になる', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    vi.stubGlobal('navigator', { ...globalThis.navigator, clipboard: undefined });
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
+    await user.click(screen.getByRole('button', { name: '履歴をCSVコピー' }));
+    expect(await screen.findByText('コピーできませんでした')).toBeInTheDocument();
+  });
+
   it('個数と面数を変えると保存され、その設定で振れる', async () => {
     const user = userEvent.setup();
     vi.spyOn(Math, 'random').mockReturnValue(0.5);
