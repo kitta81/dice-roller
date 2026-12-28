@@ -6,12 +6,14 @@ import {
   formatNotation,
   formatResultText,
   formatRolls,
+  historyMaxTotal,
   historyTotalAverage,
   isAllSame,
   parseCount,
   parseFaces,
   rollDice,
   summarize,
+  type RollResult,
 } from './logic';
 
 describe('parseCount', () => {
@@ -152,5 +154,18 @@ describe('formatHistoryCsv', () => {
   });
   it('履歴が空ならヘッダーのみ', () => {
     expect(formatHistoryCsv([])).toBe('表記,出目,合計,平均,最大,最小');
+  });
+});
+
+describe('historyMaxTotal', () => {
+  it('履歴の合計の最大を返す', () => {
+    const history: RollResult[] = [
+      { count: 2, faces: 6, rolls: [6, 6], total: 12, average: 6, max: 6, min: 6 },
+      { count: 2, faces: 6, rolls: [1, 1], total: 2, average: 1, max: 1, min: 1 },
+    ];
+    expect(historyMaxTotal(history)).toBe(12);
+  });
+  it('履歴が空なら null', () => {
+    expect(historyMaxTotal([])).toBeNull();
   });
 });

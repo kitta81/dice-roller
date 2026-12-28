@@ -18,6 +18,7 @@ import {
   formatHistoryEntry,
   formatNotation,
   formatRolls,
+  historyMaxTotal,
   historyTotalAverage,
   isAllSame,
   rollDice,
@@ -33,6 +34,7 @@ export default function App() {
   const [result, setResult] = useState<RollResult | null>(null);
   const [history, setHistory] = useState<RollResult[]>([]);
   const historyAverage = historyTotalAverage(history);
+  const historyMax = historyMaxTotal(history);
   const [historyCopyState, setHistoryCopyState] = useState<'idle' | 'done' | 'failed'>('idle');
   const [prevHistoryCsv, setPrevHistoryCsv] = useState(() => formatHistoryCsv(history));
   const historyCsv = formatHistoryCsv(history);
@@ -191,6 +193,7 @@ export default function App() {
               {historyAverage !== null && (
                 <Text size="sm">履歴の合計の平均: {formatAverage(historyAverage)}</Text>
               )}
+              {historyMax !== null && <Text size="sm">履歴の最大合計: {historyMax}</Text>}
               {history.length === 0 ? (
                 <Text c="dimmed" size="sm">
                   履歴はまだありません。

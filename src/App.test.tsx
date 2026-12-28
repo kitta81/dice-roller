@@ -21,6 +21,7 @@ describe('App', () => {
     expect(screen.getByText(/まだ振っていません/)).toBeInTheDocument();
     expect(screen.getByText('履歴はまだありません。')).toBeInTheDocument();
     expect(screen.queryByText(/履歴の合計の平均/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/履歴の最大合計/)).not.toBeInTheDocument();
   });
 
   it('保存済みの設定を復元する', () => {
@@ -59,6 +60,16 @@ describe('App', () => {
     random.mockReturnValue(0.999);
     await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
     expect(screen.getByText('履歴の合計の平均: 7.0')).toBeInTheDocument();
+  });
+
+  it('履歴の最大合計を表示する', async () => {
+    const user = userEvent.setup();
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0);
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
+    random.mockReturnValue(0.999);
+    await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
+    expect(screen.getByText('履歴の最大合計: 12')).toBeInTheDocument();
   });
 
   it('2個でぞろ目のとき表示し、そうでないときは表示しない', async () => {
