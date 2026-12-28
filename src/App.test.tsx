@@ -61,6 +61,29 @@ describe('App', () => {
     expect(screen.getByText('履歴の合計の平均: 7.0')).toBeInTheDocument();
   });
 
+  it('2個でぞろ目のとき表示し、そうでないときは表示しない', async () => {
+    const user = userEvent.setup();
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.999);
+    render(<App />);
+    expect(screen.queryByText('ぞろ目です！')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
+    expect(screen.getByText('ぞろ目です！')).toBeInTheDocument();
+    const values = [0, 0.999];
+    let index = 0;
+    random.mockImplementation(() => values[index++ % values.length]);
+    await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
+    expect(screen.queryByText('ぞろ目です！')).not.toBeInTheDocument();
+  });
+
+  it('1個のときはぞろ目を表示しない', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(Math, 'random').mockReturnValue(0.999);
+    render(<App />);
+    await user.selectOptions(screen.getByLabelText('個数'), '1');
+    await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
+    expect(screen.queryByText('ぞろ目です！')).not.toBeInTheDocument();
+  });
+
   it('個数と面数を変えると保存され、その設定で振れる', async () => {
     const user = userEvent.setup();
     vi.spyOn(Math, 'random').mockReturnValue(0.5);

@@ -6,6 +6,7 @@ import {
   formatResultText,
   formatRolls,
   historyTotalAverage,
+  isAllSame,
   parseCount,
   parseFaces,
   rollDice,
@@ -121,5 +122,20 @@ describe('historyTotalAverage', () => {
   });
   it('履歴が空なら null', () => {
     expect(historyTotalAverage([])).toBeNull();
+  });
+});
+
+describe('isAllSame', () => {
+  it('2個以上で全て同じ出目なら true', () => {
+    expect(isAllSame([6, 6])).toBe(true);
+    expect(isAllSame([3, 3, 3])).toBe(true);
+  });
+  it('異なる出目が混ざれば false', () => {
+    expect(isAllSame([6, 5])).toBe(false);
+    expect(isAllSame([3, 3, 4])).toBe(false);
+  });
+  it('1個以下では false（ぞろ目として扱わない）', () => {
+    expect(isAllSame([6])).toBe(false);
+    expect(isAllSame([])).toBe(false);
   });
 });
