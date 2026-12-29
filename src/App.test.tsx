@@ -23,6 +23,7 @@ describe('App', () => {
     expect(screen.queryByText(/履歴の合計の平均/)).not.toBeInTheDocument();
     expect(screen.queryByText(/履歴の最大合計/)).not.toBeInTheDocument();
     expect(screen.queryByText(/履歴の最小合計/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/履歴で合計が偶数だった回数/)).not.toBeInTheDocument();
   });
 
   it('保存済みの設定を復元する', () => {
@@ -81,6 +82,43 @@ describe('App', () => {
     random.mockReturnValue(0.999);
     await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
     expect(screen.getByText('履歴の最小合計: 2')).toBeInTheDocument();
+  });
+
+  it('面数プリセット（6／10／20面）で切り替えられる', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    // 既定6面のプリセットが選択状態
+    expect(screen.getByRole('button', { name: '6面' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('button', { name: '10面' }));
+    expect(screen.getByLabelText('面数')).toHaveValue('10');
+    expect(screen.getByRole('button', { name: '10面' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: '6面' })).toHaveAttribute('aria-pressed', 'false');
+    await user.click(screen.getByRole('button', { name: '20面' }));
+    expect(screen.getByLabelText('面数')).toHaveValue('20');
+    // プリセット外の面数ではどれも選択状態にならない
+    await user.selectOptions(screen.getByLabelText('面数'), '8');
+    for (const name of ['6面', '10面', '20面']) {
+      expect(screen.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'false');
+    }
+  });
+
+  it('履歴で合計が偶数だった回数を表示する', async () => {
+    const user = userEvent.setup();
+    const values = [0, 0, 0, 0.999, 0.999, 0.999];
+    let index = 0;
+    vi.spyOn(Math, 'random').mockImplementation(() => values[index++ % values.length]);
+    render(<App />);
+    // 合計2（偶数）
+    await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
+    expect(screen.getByText('履歴で合計が偶数だった回数: 1回')).toBeInTheDocument();
+    // 合計7（奇数）では回数は増えない
+    await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
+    expect(screen.getByText('履歴で合計が偶数だった回数: 1回')).toBeInTheDocument();
+    // 合計12（偶数）
+    await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
+    expect(screen.getByText('履歴で合計が偶数だった回数: 2回')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '履歴を消す' }));
+    expect(screen.queryByText(/履歴で合計が偶数だった回数/)).not.toBeInTheDocument();
   });
 
   it('2個でぞろ目のとき表示し、そうでないときは表示しない', async () => {
