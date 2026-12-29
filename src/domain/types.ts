@@ -8,7 +8,7 @@ export interface DiceSettings {
 export const FACE_OPTIONS = [2, 3, 4, 6, 8, 10, 12, 20, 100] as const;
 
 /** 面数プリセット（ワンタップで切り替える候補）。 */
-export const FACE_PRESETS = [6, 10, 20] as const;
+export const FACE_PRESETS: readonly (typeof FACE_OPTIONS)[number][] = [6, 10, 20] as const;
 
 /** 個数の上限。 */
 export const MAX_COUNT = 20;
