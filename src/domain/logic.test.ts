@@ -6,6 +6,7 @@ import {
   formatNotation,
   formatResultText,
   formatRolls,
+  historyEvenTotalCount,
   historyMaxTotal,
   historyMinTotal,
   historyTotalAverage,
@@ -155,6 +156,20 @@ describe('formatHistoryCsv', () => {
   });
   it('履歴が空ならヘッダーのみ', () => {
     expect(formatHistoryCsv([])).toBe('表記,出目,合計,平均,最大,最小');
+  });
+});
+
+describe('historyEvenTotalCount', () => {
+  it('履歴で合計が偶数だった回数を返す', () => {
+    const history: RollResult[] = [
+      { count: 2, faces: 6, rolls: [6, 6], total: 12, average: 6, max: 6, min: 6 },
+      { count: 2, faces: 6, rolls: [1, 6], total: 7, average: 3.5, max: 6, min: 1 },
+      { count: 2, faces: 6, rolls: [1, 1], total: 2, average: 1, max: 1, min: 1 },
+    ];
+    expect(historyEvenTotalCount(history)).toBe(2);
+  });
+  it('履歴が空なら0', () => {
+    expect(historyEvenTotalCount([])).toBe(0);
   });
 });
 

@@ -18,6 +18,7 @@ import {
   formatHistoryEntry,
   formatNotation,
   formatRolls,
+  historyEvenTotalCount,
   historyMaxTotal,
   historyMinTotal,
   historyTotalAverage,
@@ -26,7 +27,13 @@ import {
   type RollResult,
 } from './domain/logic';
 import { loadSettings, saveSettings } from './domain/storage';
-import { FACE_OPTIONS, MAX_COUNT, defaultSettings, type DiceSettings } from './domain/types';
+import {
+  FACE_OPTIONS,
+  FACE_PRESETS,
+  MAX_COUNT,
+  defaultSettings,
+  type DiceSettings,
+} from './domain/types';
 
 const HISTORY_LIMIT = 10;
 
@@ -117,6 +124,19 @@ export default function App() {
                   }))}
                 />
               </Group>
+              <Group gap="xs" role="group" aria-label="面数プリセット">
+                {FACE_PRESETS.map((faces) => (
+                  <Button
+                    key={faces}
+                    variant={settings.faces === String(faces) ? 'filled' : 'default'}
+                    size="sm"
+                    aria-pressed={settings.faces === String(faces)}
+                    onClick={() => setSettings((prev) => ({ ...prev, faces: String(faces) }))}
+                  >
+                    {faces}面
+                  </Button>
+                ))}
+              </Group>
               <Button onClick={roll}>サイコロを振る</Button>
               <ResultCard
                 copyable
@@ -197,6 +217,11 @@ export default function App() {
               )}
               {historyMax !== null && <Text size="sm">履歴の最大合計: {historyMax}</Text>}
               {historyMin !== null && <Text size="sm">履歴の最小合計: {historyMin}</Text>}
+              {history.length > 0 && (
+                <Text size="sm">
+                  {`履歴で合計が偶数だった回数: ${historyEvenTotalCount(history)}回`}
+                </Text>
+              )}
               {history.length === 0 ? (
                 <Text c="dimmed" size="sm">
                   履歴はまだありません。
