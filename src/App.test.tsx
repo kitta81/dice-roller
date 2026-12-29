@@ -104,17 +104,17 @@ describe('App', () => {
 
   it('履歴で合計が偶数だった回数を表示する', async () => {
     const user = userEvent.setup();
-    const values = [0, 0, 0, 0.999, 0.999, 0.999];
-    let index = 0;
-    vi.spyOn(Math, 'random').mockImplementation(() => values[index++ % values.length]);
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0);
     render(<App />);
     // 合計2（偶数）
     await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
     expect(screen.getByText('履歴で合計が偶数だった回数: 1回')).toBeInTheDocument();
     // 合計7（奇数）では回数は増えない
+    random.mockReturnValueOnce(0).mockReturnValueOnce(0.999);
     await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
     expect(screen.getByText('履歴で合計が偶数だった回数: 1回')).toBeInTheDocument();
     // 合計12（偶数）
+    random.mockReturnValue(0.999);
     await user.click(screen.getByRole('button', { name: 'サイコロを振る' }));
     expect(screen.getByText('履歴で合計が偶数だった回数: 2回')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '履歴を消す' }));

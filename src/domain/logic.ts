@@ -93,6 +93,11 @@ export function historyTotalAverage(history: RollResult[]): number | null {
   return history.reduce((sum, entry) => sum + entry.total, 0) / history.length;
 }
 
+/** 履歴で合計が偶数だった回数。履歴が空なら0。 */
+export function historyEvenTotalCount(history: RollResult[]): number {
+  return history.filter((entry) => entry.total % 2 === 0).length;
+}
+
 /** 履歴の合計の最大。履歴が空なら null。 */
 export function historyMaxTotal(history: RollResult[]): number | null {
   if (history.length === 0) return null;
