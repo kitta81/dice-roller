@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/kitta81/dice-roller/compare/dice-roller-v0.4.0...dice-roller-v0.5.0) (2026-12-29)
+
+
+### 新機能
+
+* 面数プリセットボタンと偶数回数表示を追加する ([#20](https://github.com/kitta81/dice-roller/issues/20)) ([b8c98c5](https://github.com/kitta81/dice-roller/commit/b8c98c5ef3d75f0c469c12c4f1000c36da9381fd))
+
 ## [0.4.0](https://github.com/kitta81/dice-roller/compare/dice-roller-v0.3.0...dice-roller-v0.4.0) (2026-12-28)
 
 
